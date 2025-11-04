@@ -1,0 +1,85 @@
+{
+  "hospitals": [
+    {
+      "name": "Ndirande Health Centre",
+      "type": "Public",
+      "address": "Main Road, Ndirande",
+      "contact": "+265 888 123 456",
+      "hours": "24/7 Emergency, 8:00 AM - 5:00 PM Regular Services",
+      "services": [
+        "Emergency Care",
+        "Maternity",
+        "Outpatient",
+        "Pharmacy",
+        "Laboratory",
+        "Vaccination"
+      ],
+      "payment_methods": ["Free for most services", "Cash for some medications"]
+    }
+  ],
+  "clinics": [
+    {
+      "name": "Ndirande Community Clinic",
+      "type": "Private",
+      "address": "Market Area, Ndirande",
+      "contact": "+265 999 234 567",
+      "hours": "8:00 AM - 8:00 PM",
+      "services": [
+        "General Consultation",
+        "Minor Surgery",
+        "Dental Care",
+        "Pharmacy"
+      ],
+      "payment_methods": ["Cash", "Medical Insurance", "Mpamba", "Airtel Money"]
+    },
+    {
+      "name": "Malabada Health Post",
+      "type": "Public",
+      "address": "Malabada, Ndirande",
+      "contact": "+265 888 345 678",
+      "hours": "8:00 AM - 5:00 PM",
+      "services": ["Basic Healthcare", "First Aid", "Pharmacy"],
+      "payment_methods": ["Free", "Cash for some medications"]
+    }
+  ],
+  "pharmacies": [
+    {
+      "name": "Ndirande Central Pharmacy",
+      "address": "Market Square, Ndirande",
+      "contact": "+265 888 456 789",
+      "hours": "7:00 AM - 9:00 PM",
+      "services": [
+        "Prescription Medications",
+        "Over-the-counter Medicines",
+        "Medical Supplies",
+        "Health Consultation"
+      ],
+      "payment_methods": ["Cash", "Mpamba", "Airtel Money"]
+    },
+    {
+      "name": "Community Drug Store",
+      "address": "Main Road, Ndirande",
+      "contact": "+265 999 567 890",
+      "hours": "8:00 AM - 8:00 PM",
+      "services": [
+        "Medications",
+        "First Aid Supplies",
+        "Personal Care Items"
+      ],
+      "payment_methods": ["Cash", "Mpamba"]
+    },
+    {
+      "name": "Health Plus Pharmacy",
+      "address": "Near Health Centre, Ndirande",
+      "contact": "+265 888 678 901",
+      "hours": "24/7",
+      "services": [
+        "24/7 Pharmacy Service",
+        "Emergency Medications",
+        "Health Products",
+        "Medical Equipment Rental"
+      ],
+      "payment_methods": ["Cash", "Mpamba", "Airtel Money", "Insurance"]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+/* Markets Section Styles */
+.market-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.market-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.market-image {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #007bff;
+}
+
+.market-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.market-card p {
+    margin: 8px 0;
+    color: #666;
+}
+
+.market-card i {
+    width: 20px;
+    color: #007bff;
+    margin-right: 8px;
+}
+
+.market-features {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    flex-grow: 1;
+}
+
+.market-features h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.market-features ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.market-features ul li {
+    margin: 8px 0;
+    color: #666;
+}
+
+.view-map-btn {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.view-map-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Lost & Found Section Styles */
+#lostfound {
+    padding: 20px;
+}
+
+#lostfound .grid {
+    margin-bottom: 30px;
+}
+
+.lost-item-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.lost-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.item-status {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.item-status.lost {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.item-status.found {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.lost-item-card h3 {
+    color: #333;
+    margin-bottom: 15px;
+    padding-right: 80px;
+}
+
+.lost-item-card p {
+    margin: 8px 0;
+    color: #666;
+}
+
+.lost-item-card i {
+    width: 20px;
+    color: #007bff;
+    margin-right: 8px;
+}
+
+.view-location-btn {
+    margin-top: 15px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+}
+
+.view-location-btn:hover {
+    background-color: #0056b3;
+}
+
+.report-section {
+    text-align: center;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.report-info {
+    margin-bottom: 15px;
+    color: #666;
+    font-size: 1.1em;
+}
+
+.report-info i {
+    color: #007bff;
+    margin-right: 8px;
+}
+
+.report-btn {
+    padding: 12px 24px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.report-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+/* Map Modal Styles */
+#mapModal .modal-content {
+    width: 90%;
+    max-width: 800px;
+    height: 80vh;
+    max-height: 600px;
+}
+
+.map-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-container h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+#map {
+    flex-grow: 1;
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.close-map-btn {
+    padding: 10px 20px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.close-map-btn:hover {
+    background-color: #bd2130;
+}
+
+@media (max-width: 768px) {
+    .report-section {
+        padding: 20px;
+    }
+
+    .report-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Map Modal Styles */
+#mapModal .modal-content {
+    width: 90%;
+    max-width: 800px;
+    height: 80vh;
+    max-height: 600px;
+}
+
+#map {
+    width: 100%;
+    height: calc(100% - 60px);
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .market-card {
+        margin: 10px 0;
+    }
+
+    #lostfound .btn {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin: 20px auto;
+    }
+
+    #lostfound .grid {
+        margin-top: 20px;
+    }
+}

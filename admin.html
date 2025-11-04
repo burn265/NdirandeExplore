@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Ndirande-Explo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="sticky-nav"><div class="brand">Admin - NdirandeExplo</div></header>
+  <main style="padding:18px">
+    <h2>Admin Panel (demo, client-side)</h2>
+    <p class="muted">This admin modifies localStorage only. For demo token check, the token from `data/admin.json` is fetched and compared client-side.</p>
+    <label>Admin token</label><input id="token" style="width:100%" />
+    <label>Select dataset</label>
+    <select id="dataset"><option value="markets">markets</option><option value="services">services</option><option value="businesses">businesses</option><option value="houses">houses</option><option value="events">events</option><option value="lostfound">lostfound</option><option value="youth">youth</option></select>
+    <label>JSON item to add</label>
+    <textarea id="payload" style="width:100%;height:120px">{"name":"New item","category":"general"}</textarea>
+    <div style="margin-top:8px"><button class="btn" id="addBtn">Add item</button></div>
+    <div id="res" style="margin-top:12px"></div>
+    <hr />
+    <h3>Local overrides</h3>
+    <p class="muted">Local entries are stored in localStorage under keys starting with <code>ndri_</code>. Use this panel to view or clear them.</p>
+    <button class="btn" id="viewLocal">View local data</button>
+    <button class="btn" id="clearLocal">Clear local data</button>
+    <pre id="localDump" style="margin-top:12px;max-height:300px;overflow:auto;background:#fff;padding:12px;border-radius:6px"></pre>
+  </main>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

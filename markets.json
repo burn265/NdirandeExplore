@@ -1,0 +1,7 @@
+[
+  {"id":1,"name":"Ndirande Food Market","category":"food stuffs","location":"Zone 1"},
+  {"id":2,"name":"Ndirande Spareparts","category":"spareparts","location":"Main Road"},
+  {"id":3,"name":"Ndirande Clothes Market","category":"clothes","location":"Hill Side"},
+  {"id":4,"name":"Ndirande Groceries","category":"shops groceries","location":"Centre"},
+  {"id":5,"name":"Ndirande Hardware","category":"hardware","location":"Industrial Area"}
+]

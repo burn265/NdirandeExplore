@@ -1,0 +1,91 @@
+/* Slider styles for home dashboard */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px auto 0;
+  overflow: hidden;
+}
+.slides {
+  display: flex;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.slide .icon {
+  flex: 0 0 110px;
+  text-align: center;
+  color: #007bff;
+}
+.slide .icon i {
+  font-size: 48px;
+}
+.slide .content {
+  flex: 1;
+}
+.slide .content h3 {
+  margin: 0 0 8px 0;
+  color: #222;
+}
+.slide .content p {
+  margin: 0 0 8px 0;
+  color: #555;
+}
+.slide .content .cta {
+  margin-top: 8px;
+}
+.slider-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.slider-controls button {
+  pointer-events: all;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(0,0,0,0.06);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin: 0 8px;
+}
+.slider-indicators {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 12px;
+}
+.slider-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #d8d8d8;
+  cursor: pointer;
+}
+.slider-indicators button.active {
+  background: #007bff;
+}
+@media (max-width: 768px) {
+  .slide { flex-direction: column; text-align: center; }
+  .slide .icon { flex: none; }
+  .slider { margin: 10px; }
+}

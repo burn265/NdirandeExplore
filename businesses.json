@@ -1,0 +1,5 @@
+[
+  {"id":1,"name":"Joe's Groceries","category":"shops groceries","mobile":"0999000111","details":"Groceries, cold drinks, household"},
+  {"id":2,"name":"Mapeto Hardware","category":"hardware","mobile":"0999222333","details":"Tools and building materials"},
+  {"id":3,"name":"Airtime & Mobile Money","category":"services","mobile":"0999333444","details":"Mpamba and Airtel money payments"}
+]

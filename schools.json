@@ -1,0 +1,78 @@
+{
+  "schools": [
+    {
+      "name": "Ndirande Primary School",
+      "type": "Primary",
+      "address": "Main Road, Ndirande",
+      "contact": "+265 888 111 222",
+      "enrollment": "800+",
+      "level": "Primary 1-8",
+      "facilities": [
+        "Classrooms",
+        "Library",
+        "Sports Field",
+        "Computer Lab"
+      ]
+    },
+    {
+      "name": "Namalimwe Primary School",
+      "type": "Primary",
+      "address": "Newlines Area",
+      "contact": "+265 999 222 333",
+      "enrollment": "600+",
+      "level": "Primary 1-8",
+      "facilities": [
+        "Classrooms",
+        "Library",
+        "Playground"
+      ]
+    },
+    {
+      "name": "Ndirande Hill Secondary School",
+      "type": "Secondary",
+      "address": "Hill Area, Ndirande",
+      "contact": "+265 888 333 444",
+      "enrollment": "500+",
+      "level": "Form 1-4",
+      "facilities": [
+        "Science Labs",
+        "Computer Room",
+        "Library",
+        "Sports Facilities"
+      ]
+    },
+    {
+      "name": "Ndirande Community Day Secondary School",
+      "type": "Secondary",
+      "address": "Matope, Ndirande",
+      "contact": "+265 999 444 555",
+      "enrollment": "400+",
+      "level": "Form 1-4",
+      "facilities": [
+        "Classrooms",
+        "Library",
+        "Sports Ground"
+      ]
+    }
+  ],
+  "vocational_centers": [
+    {
+      "name": "Ndirande Skills Training Centre",
+      "type": "Vocational",
+      "address": "Industrial Area, Ndirande",
+      "contact": "+265 888 555 666",
+      "courses": [
+        "Carpentry",
+        "Welding",
+        "Electronics",
+        "Tailoring"
+      ],
+      "duration": "6-12 months",
+      "facilities": [
+        "Workshop",
+        "Computer Lab",
+        "Practice Area"
+      ]
+    }
+  ]
+}

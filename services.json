@@ -1,0 +1,5 @@
+[
+  {"id":1,"name":"Kabanza A","type":"kabanza","contact":"0999123456","details":"Minibus service across Ndirande"},
+  {"id":2,"name":"Kabanza B","type":"kabanza","contact":"0999765432","details":"Evening runs and parcel transport"},
+  {"id":3,"name":"Welding Shop","type":"welding","contact":"088800111","details":"Welding and metalwork services"}
+]

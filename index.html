@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NdirandeExplo</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/healthcare.css">
+  <link rel="stylesheet" href="css/schools.css">
+  <link rel="stylesheet" href="css/markets.css">
+  <link rel="stylesheet" href="css/slider.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/KFQW0q+MJNVxpsI=" crossorigin=""/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="brand">NdirandeExplo</div>
+    <nav class="main-nav">
+      <a href="#home"><i class="fas fa-home"></i> Home</a>
+      <a href="#markets"><i class="fas fa-store"></i> Markets</a>
+      <a href="#services"><i class="fas fa-tools"></i> Services</a>
+      <a href="#community"><i class="fas fa-users"></i> Community</a>
+      <a href="#business"><i class="fas fa-shopping-cart"></i> Business</a>
+    </nav>
+    <div class="menu-toggle" id="openMenuBtn"><i class="fa fa-bars"></i></div>
+  </header>
+
+  <!-- Side menu contains the full navigation for small screens and as a single-access menu -->
+  <div id="sideMenu" class="side-menu hidden">
+    <div class="side-menu-inner">
+      <div class="side-menu-header">
+        <div class="brand">NdirandeExplo</div>
+        <button class="btn" id="closeMenuBtn"><i class="fas fa-times"></i></button>
+      </div>
+      <nav class="side-nav">
+        <a href="#home"> <i class="fas fa-home"></i> Home</a>
+        <a href="#markets"> <i class="fas fa-store"></i> Markets</a>
+        <a href="#services"> <i class="fas fa-tools"></i> Services</a>
+        <a href="#community"> <i class="fas fa-users"></i> Community</a>
+        <a href="#business"> <i class="fas fa-shopping-cart"></i> Business</a>
+        <a href="#schools"> <i class="fas fa-school"></i> Schools</a>
+        <a href="#police"> <i class="fas fa-shield-alt"></i> Police</a>
+        <a href="#living"> <i class="fas fa-home"></i> Living-here</a>
+        <a href="#contact"> <i class="fas fa-address-card"></i> Contact</a>
+        <a href="#about"> <i class="fas fa-info-circle"></i> About</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-inner">
+  <h1>NdirandeExplo</h1>
+        <p>Explore markets, services, houses, events and more in Ndirande, Blantyre.</p>
+        <div class="search">
+          <input id="searchInput" placeholder="Search markets, schools, businesses, services...">
+          <button id="searchBtn"><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+      <!-- Homepage slider summarizing key sections -->
+      <div class="slider" aria-roledescription="carousel" aria-label="Highlights">
+        <div class="slides">
+          <div class="slide" data-target="#markets" tabindex="0">
+            <div class="icon"><i class="fas fa-store-alt"></i></div>
+            <div class="content">
+              <h3>Markets</h3>
+              <p>Find produce, clothing and household goods at Ndirande Main Market, Makata and Malabada.</p>
+              <div class="cta"><button class="btn" onclick="location.hash='#markets'">Explore Markets</button></div>
+            </div>
+          </div>
+          <div class="slide" data-target="#services" tabindex="0">
+            <div class="icon"><i class="fas fa-tools"></i></div>
+            <div class="content">
+              <h3>Services</h3>
+              <p>Local mechanics, welders, plumbers and more — search, view and book trusted providers.</p>
+              <div class="cta"><button class="btn" onclick="location.hash='#services'">View Services</button></div>
+            </div>
+          </div>
+          <div class="slide" data-target="#community" tabindex="0">
+            <div class="icon"><i class="fas fa-users"></i></div>
+            <div class="content">
+              <h3>Community</h3>
+              <p>Events, youth programs and community projects — stay connected and take part.</p>
+              <div class="cta"><button class="btn" onclick="location.hash='#community'">See Events</button></div>
+            </div>
+          </div>
+          <div class="slide" data-target="#business" tabindex="0">
+            <div class="icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="content">
+              <h3>Business</h3>
+              <p>Local shops and services — support neighbourhood businesses and discover offers.</p>
+              <div class="cta"><button class="btn" onclick="location.hash='#business'">Browse Businesses</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="slider-controls" aria-hidden="false">
+          <button id="prevSlide" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+          <button id="nextSlide" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="slider-indicators" role="tablist" aria-label="Slide indicators"></div>
+      </div>
+    </section>
+
+    <section id="markets" class="section">
+      <h2><i class="fas fa-store"></i> Ndirande Markets</h2>
+      <div id="marketsList" class="grid">
+        <!-- Main Market -->
+        <div class="market-card">
+          <div class="market-image">
+            <i class="fas fa-store-alt fa-3x"></i>
+          </div>
+          <h3>Ndirande Main Market</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Central Ndirande</p>
+          <p><i class="fas fa-clock"></i> 6:00 AM - 6:00 PM</p>
+          <div class="market-features">
+            <h4>Available Items:</h4>
+            <ul>
+              <li><i class="fas fa-carrot"></i> Fresh Produce</li>
+              <li><i class="fas fa-tshirt"></i> Clothing</li>
+              <li><i class="fas fa-utensils"></i> Food Vendors</li>
+              <li><i class="fas fa-shopping-basket"></i> Household Items</li>
+            </ul>
+          </div>
+          <button class="btn view-map-btn" onclick="showMap()">
+            <i class="fas fa-map-marked-alt"></i> View on Map
+          </button>
+        </div>
+
+        <!-- Makata Market -->
+        <div class="market-card">
+          <div class="market-image">
+            <i class="fas fa-store fa-3x"></i>
+          </div>
+          <h3>Makata Market</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Makata Area</p>
+          <p><i class="fas fa-clock"></i> 6:30 AM - 5:30 PM</p>
+          <div class="market-features">
+            <h4>Available Items:</h4>
+            <ul>
+              <li><i class="fas fa-apple-alt"></i> Local Produce</li>
+              <li><i class="fas fa-fish"></i> Fresh Fish</li>
+              <li><i class="fas fa-bread-slice"></i> Bakery Items</li>
+              <li><i class="fas fa-pump-soap"></i> Household Supplies</li>
+            </ul>
+          </div>
+          <button class="btn view-map-btn" onclick="showMap()">
+            <i class="fas fa-map-marked-alt"></i> View on Map
+          </button>
+        </div>
+
+        <!-- Malabada Market -->
+        <div class="market-card">
+          <div class="market-image">
+            <i class="fas fa-store-alt fa-3x"></i>
+          </div>
+          <h3>Malabada Market</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Malabada Area</p>
+          <p><i class="fas fa-clock"></i> 7:00 AM - 5:00 PM</p>
+          <div class="market-features">
+            <h4>Available Items:</h4>
+            <ul>
+              <li><i class="fas fa-seedling"></i> Fresh Vegetables</li>
+              <li><i class="fas fa-egg"></i> Poultry & Eggs</li>
+              <li><i class="fas fa-tshirt"></i> Second-hand Clothing</li>
+              <li><i class="fas fa-home"></i> Home Essentials</li>
+            </ul>
+          </div>
+          <button class="btn view-map-btn" onclick="showMap()">
+            <i class="fas fa-map-marked-alt"></i> View on Map
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <h2>Services (Kabanza, mechanics, welding)</h2>
+      <div id="servicesList" class="grid"></div>
+      <button class="btn" onclick="openServiceBooking()">
+        <i class="fas fa-calendar-plus"></i> Book a Service
+      </button>
+    </section>
+
+    <section id="business" class="section">
+      <h2>Businesses</h2>
+      <div id="businessList" class="grid"></div>
+    </section>
+
+    <section id="living" class="section">
+      <h2>Living here — Available Houses</h2>
+      <div id="housesList" class="grid"></div>
+      <button class="btn" onclick="openHouseViewing()">
+        <i class="fas fa-home"></i> Schedule House Viewing
+      </button>
+    </section>
+
+    <section id="community" class="section">
+      <h2>Community — Projects & Events</h2>
+      <div id="eventsList" class="grid"></div>
+    </section>
+
+    <section id="lostfound" class="section">
+      <h2><i class="fas fa-search"></i> Lost & Found</h2>
+      <div id="lostList" class="grid">
+        <!-- Example items -->
+        <div class="lost-item-card">
+          <div class="item-status lost">Lost</div>
+          <h3>Phone - iPhone 13</h3>
+          <p><i class="fas fa-calendar"></i> Lost on: Nov 3, 2025</p>
+          <p><i class="fas fa-map-marker-alt"></i> Location: Near Main Market</p>
+          <p><i class="fas fa-info-circle"></i> Black case, cracked screen</p>
+          <button class="btn view-location-btn" onclick="showMapLocation(-15.7847, 35.0279, 'Lost Phone Location')">
+            <i class="fas fa-map-marked-alt"></i> View Location
+          </button>
+        </div>
+        <div class="lost-item-card">
+          <div class="item-status found">Found</div>
+          <h3>Wallet</h3>
+          <p><i class="fas fa-calendar"></i> Found on: Nov 4, 2025</p>
+          <p><i class="fas fa-map-marker-alt"></i> Location: Ndirande Hill</p>
+          <p><i class="fas fa-info-circle"></i> Brown leather, student ID inside</p>
+          <button class="btn view-location-btn" onclick="showMapLocation(-15.7877, 35.0249, 'Found Wallet Location')">
+            <i class="fas fa-map-marked-alt"></i> View Location
+          </button>
+        </div>
+      </div>
+      <div class="report-section">
+        <p class="report-info"><i class="fas fa-exclamation-circle"></i> Lost something or found an item? Report it here!</p>
+        <button class="btn report-btn" onclick="openLostFoundForm()">
+          <i class="fas fa-plus-circle"></i> Report Lost / Found Item
+        </button>
+      </div>
+    </section>
+
+    <section id="radio" class="section">
+      <h2>Ndirande FM 95.9 MHz</h2>
+      <p id="radioInfo">Live: Ndirande FM - 95.9 MHz</p>
+    </section>
+
+    <section id="youth" class="section">
+      <h2><i class="fas fa-star"></i> Youth Spotlight & Support</h2>
+      <div id="youthList" class="grid"></div>
+      
+      <div class="youth-support">
+        <div class="support-section mental-health">
+          <h3><i class="fas fa-brain"></i> Mental Health Support</h3>
+          <p>Get confidential support from Ndirande Health Centre specialists</p>
+          <button class="btn" onclick="openMentalHealthBooking()">
+            <i class="fas fa-calendar-plus"></i> Book Appointment
+          </button>
+        </div>
+
+        <div class="support-section success-advice">
+          <h3><i class="fas fa-lightbulb"></i> Success Advice</h3>
+          <p>Get guidance from successful community members</p>
+          <button class="btn" onclick="showSuccessAdvice()">
+            <i class="fas fa-book-reader"></i> View Success Stories
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="police" class="section">
+      <h2><i class="fas fa-shield-alt"></i> Ndirande Police</h2>
+      <div class="police-section">
+        <h3>Online Case Reporting</h3>
+        <p>Report cases directly to Ndirande Police. Emergency? Call 997</p>
+        <button class="btn" onclick="openPoliceReport()">
+          <i class="fas fa-file-alt"></i> Report a Case
+        </button>
+      </div>
+      <div id="policeAnnouncements" class="grid"></div>
+    </section>
+
+    <section id="schools" class="section">
+      <h2><i class="fas fa-school"></i> Schools Directory</h2>
+      <div class="schools-container">
+        <div class="school-category">
+          <h3><i class="fas fa-baby"></i> Nursery Schools</h3>
+          <div id="nurserySchools" class="grid">
+            <div class="school-card">
+              <h4>Little Angels Nursery</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Near Health Centre, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 888 111 222</p>
+              <p><i class="fas fa-clock"></i> 7:30 AM - 4:00 PM</p>
+              <p><i class="fas fa-child"></i> Ages: 2-5 years</p>
+            </div>
+            <div class="school-card">
+              <h4>Sunshine Kids Academy</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Market Area, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 999 222 333</p>
+              <p><i class="fas fa-clock"></i> 7:00 AM - 5:00 PM</p>
+              <p><i class="fas fa-child"></i> Ages: 18 months - 5 years</p>
+            </div>
+            <div class="school-card">
+              <h4>Bright Start Pre-School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Church Road, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 888 333 444</p>
+              <p><i class="fas fa-clock"></i> 7:30 AM - 3:30 PM</p>
+              <p><i class="fas fa-child"></i> Ages: 2-5 years</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-category">
+          <h3><i class="fas fa-child"></i> Primary Schools</h3>
+          <div id="primarySchools" class="grid">
+            <div class="school-card">
+              <h4>Ndirande Primary School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Main Road, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 888 444 555</p>
+              <p><i class="fas fa-graduation-cap"></i> Standards 1-8</p>
+              <p><i class="fas fa-users"></i> Enrollment: 800+ students</p>
+            </div>
+            <div class="school-card">
+              <h4>Makata Primary School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Makata Area, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 999 555 666</p>
+              <p><i class="fas fa-graduation-cap"></i> Standards 1-8</p>
+              <p><i class="fas fa-users"></i> Enrollment: 600+ students</p>
+            </div>
+            <div class="school-card">
+              <h4>Nkolokoti Primary School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Nkolokoti Area</p>
+              <p><i class="fas fa-phone"></i> +265 888 666 777</p>
+              <p><i class="fas fa-graduation-cap"></i> Standards 1-8</p>
+              <p><i class="fas fa-users"></i> Enrollment: 700+ students</p>
+            </div>
+            <div class="school-card">
+              <h4>Malabada Primary School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Malabada, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 999 777 888</p>
+              <p><i class="fas fa-graduation-cap"></i> Standards 1-8</p>
+              <p><i class="fas fa-users"></i> Enrollment: 550+ students</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="school-category">
+          <h3><i class="fas fa-user-graduate"></i> Secondary Schools</h3>
+          <div id="secondarySchools" class="grid">
+            <div class="school-card">
+              <h4>Ndirande Hill Secondary School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Hill Area, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 888 888 999</p>
+              <p><i class="fas fa-graduation-cap"></i> Forms 1-4</p>
+              <p><i class="fas fa-users"></i> Enrollment: 500+ students</p>
+              <div class="facilities">
+                <h5><i class="fas fa-building"></i> Facilities:</h5>
+                <ul>
+                  <li>Science Labs</li>
+                  <li>Computer Room</li>
+                  <li>Library</li>
+                  <li>Sports Ground</li>
+                </ul>
+              </div>
+            </div>
+            <div class="school-card">
+              <h4>Malabada Community Day Secondary School</h4>
+              <p><i class="fas fa-map-marker-alt"></i> Malabada, Ndirande</p>
+              <p><i class="fas fa-phone"></i> +265 999 999 000</p>
+              <p><i class="fas fa-graduation-cap"></i> Forms 1-4</p>
+              <p><i class="fas fa-users"></i> Enrollment: 400+ students</p>
+              <div class="facilities">
+                <h5><i class="fas fa-building"></i> Facilities:</h5>
+                <ul>
+                  <li>Library</li>
+                  <li>Computer Lab</li>
+                  <li>Sports Ground</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hospital" class="section">
+      <h2><i class="fas fa-hospital"></i> Healthcare Facilities</h2>
+      
+      <div class="healthcare-category">
+        <h3><i class="fas fa-hospital-user"></i> Government Hospitals</h3>
+        <div id="govHospitals" class="grid">
+          <div class="hospital-card">
+            <h4>Ndirande Health Centre</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Main Road, Ndirande</p>
+            <p><i class="fas fa-phone"></i> +265 888 123 456</p>
+            <p><i class="fas fa-clock"></i> 24/7 Emergency Services</p>
+            <div class="services-list">
+              <h5>Services:</h5>
+              <ul>
+                <li>Emergency Care</li>
+                <li>Maternity</li>
+                <li>Outpatient Services</li>
+                <li>Pharmacy</li>
+                <li>Laboratory</li>
+                <li>Vaccination</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="healthcare-category">
+        <h3><i class="fas fa-clinic-medical"></i> Private Clinics</h3>
+        <div id="privateClinics" class="grid">
+          <div class="hospital-card">
+            <h4>Ndirande Community Clinic</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Market Area, Ndirande</p>
+            <p><i class="fas fa-phone"></i> +265 999 234 567</p>
+            <p><i class="fas fa-clock"></i> 8:00 AM - 8:00 PM</p>
+            <div class="services-list">
+              <h5>Services:</h5>
+              <ul>
+                <li>General Consultation</li>
+                <li>Minor Surgery</li>
+                <li>Dental Care</li>
+                <li>Laboratory</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="healthcare-category">
+        <h3><i class="fas fa-prescription-bottle-alt"></i> Pharmacies</h3>
+        <div id="pharmacies" class="grid">
+          <div class="pharmacy-card">
+            <h4>Ndirande Central Pharmacy</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Market Square, Ndirande</p>
+            <p><i class="fas fa-phone"></i> +265 888 456 789</p>
+            <p><i class="fas fa-clock"></i> 7:00 AM - 9:00 PM</p>
+          </div>
+          <div class="pharmacy-card">
+            <h4>Community Drug Store</h4>
+            <p><i class="fas fa-map-marker-alt"></i> Main Road, Ndirande</p>
+            <p><i class="fas fa-phone"></i> +265 999 567 890</p>
+            <p><i class="fas fa-clock"></i> 8:00 AM - 8:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2><i class="fas fa-address-card"></i> Contact Us</h2>
+      <div class="contact-info">
+        <div class="contact-card">
+          <i class="fas fa-user fa-2x"></i>
+          <h3>Blix Burnett Mpuwe</h3>
+          <p><i class="fas fa-envelope"></i> Email: blixburnettmpuwe@gmail.com</p>
+          <p><i class="fas fa-phone"></i> Phone: 0888561548 / 0896231023</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2><i class="fas fa-info-circle"></i> About Us</h2>
+      <div class="about-content">
+        <h3><i class="fas fa-bullseye"></i> Goals</h3>
+        <ul>
+          <li><i class="fas fa-check"></i> Connect Ndirande community with local businesses and services</li>
+          <li><i class="fas fa-handshake"></i> Promote local economic growth and development</li>
+          <li><i class="fas fa-users"></i> Foster community engagement and collaboration</li>
+          <li><i class="fas fa-map-marked-alt"></i> Make local resources easily discoverable</li>
+        </ul>
+        
+        <h3><i class="fas fa-tasks"></i> Objectives</h3>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> Provide a comprehensive directory of local markets and businesses</li>
+          <li><i class="fas fa-home"></i> Help residents find housing opportunities</li>
+          <li><i class="fas fa-broadcast-tower"></i> Share community news and events</li>
+          <li><i class="fas fa-star"></i> Showcase local talent and success stories</li>
+        </ul>
+
+        <div class="map-preview">
+          <h3><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+          <button class="btn" onclick="showMap()"><i class="fas fa-map"></i> View Ndirande Map</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>NdirandeExplo 2025</div>
+    <div class="socials">
+      <a href="#" title="Facebook"><i class="fab fa-facebook-square fa-2x"></i></a>
+      <a href="#" title="Twitter"><i class="fab fa-twitter-square fa-2x"></i></a>
+      <a href="#" title="Instagram"><i class="fab fa-instagram-square fa-2x"></i></a>
+      <a href="#" title="WhatsApp"><i class="fab fa-whatsapp-square fa-2x"></i></a>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <!-- Mental Health Appointment Modal -->
+  <div id="mentalHealthModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="form-container">
+        <h3><i class="fas fa-brain"></i> Book Mental Health Appointment</h3>
+        <form id="mentalHealthForm">
+          <div class="form-group">
+            <label for="mh-name">Full Name</label>
+            <input type="text" id="mh-name" required>
+          </div>
+          <div class="form-group">
+            <label for="mh-age">Age</label>
+            <input type="number" id="mh-age" required min="13">
+          </div>
+          <div class="form-group">
+            <label for="mh-contact">Contact Number</label>
+            <input type="tel" id="mh-contact" required>
+          </div>
+          <div class="form-group">
+            <label for="mh-date">Preferred Date</label>
+            <input type="date" id="mh-date" required min="">
+          </div>
+          <div class="form-group">
+            <label for="mh-time">Preferred Time</label>
+            <input type="time" id="mh-time" required>
+          </div>
+          <div class="form-group">
+            <label for="mh-reason">Reason for Visit (Optional)</label>
+            <textarea id="mh-reason"></textarea>
+          </div>
+          <button type="submit" class="submit-button">
+            <i class="fas fa-calendar-check"></i> Book Appointment
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Advice Modal -->
+  <div id="successAdviceModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="form-container">
+        <h3><i class="fas fa-lightbulb"></i> Request Success Advice</h3>
+        <form id="successAdviceForm">
+          <div class="form-group">
+            <label for="sa-name">Full Name</label>
+            <input type="text" id="sa-name" required>
+          </div>
+          <div class="form-group">
+            <label for="sa-age">Age</label>
+            <input type="number" id="sa-age" required min="13">
+          </div>
+          <div class="form-group">
+            <label for="sa-contact">Contact Number</label>
+            <input type="tel" id="sa-contact" required>
+          </div>
+          <div class="form-group">
+            <label for="sa-area">Area of Interest</label>
+            <select id="sa-area" required>
+              <option value="">Select an area</option>
+              <option value="business">Business</option>
+              <option value="education">Education</option>
+              <option value="career">Career</option>
+              <option value="skills">Skills Development</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sa-message">Your Question or Challenge</label>
+            <textarea id="sa-message" required></textarea>
+          </div>
+          <button type="submit" class="submit-button">
+            <i class="fas fa-paper-plane"></i> Submit Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Police Report Modal -->
+  <div id="policeReportModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="form-container">
+        <h3><i class="fas fa-shield-alt"></i> Submit Police Report</h3>
+        <div class="alert alert-warning">
+          <i class="fas fa-exclamation-triangle"></i> For emergencies, call 997 immediately
+        </div>
+        <form id="policeReportForm">
+          <div class="form-group">
+            <label for="pr-type">Type of Report</label>
+            <select id="pr-type" required>
+              <option value="">Select report type</option>
+              <option value="theft">Theft</option>
+              <option value="vandalism">Vandalism</option>
+              <option value="assault">Assault</option>
+              <option value="noise">Noise Complaint</option>
+              <option value="suspicious">Suspicious Activity</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pr-name">Your Full Name</label>
+            <input type="text" id="pr-name" required>
+          </div>
+          <div class="form-group">
+            <label for="pr-contact">Contact Number</label>
+            <input type="tel" id="pr-contact" required>
+          </div>
+          <div class="form-group">
+            <label for="pr-location">Location of Incident</label>
+            <input type="text" id="pr-location" required>
+          </div>
+          <div class="form-group">
+            <label for="pr-date">Date of Incident</label>
+            <input type="date" id="pr-date" required>
+          </div>
+          <div class="form-group">
+            <label for="pr-time">Time of Incident</label>
+            <input type="time" id="pr-time" required>
+          </div>
+          <div class="form-group">
+            <label for="pr-description">Description of Incident</label>
+            <textarea id="pr-description" required></textarea>
+          </div>
+          <button type="submit" class="submit-button">
+            <i class="fas fa-file-alt"></i> Submit Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lost & Found Report Modal -->
+  <div id="lostFoundModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="form-container">
+        <h3><i class="fas fa-search"></i> Report Lost or Found Item</h3>
+        <form id="lostFoundForm">
+          <div class="form-group">
+            <label for="lf-type">Report Type</label>
+            <select id="lf-type" required>
+              <option value="">Select type</option>
+              <option value="lost">Lost Item</option>
+              <option value="found">Found Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lf-category">Item Category</label>
+            <select id="lf-category" required>
+              <option value="">Select category</option>
+              <option value="documents">Documents</option>
+              <option value="electronics">Electronics</option>
+              <option value="clothing">Clothing</option>
+              <option value="accessories">Accessories</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="lf-description">Item Description</label>
+            <textarea id="lf-description" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="lf-location">Location</label>
+            <input type="text" id="lf-location" required>
+          </div>
+          <div class="form-group">
+            <label for="lf-date">Date</label>
+            <input type="date" id="lf-date" required>
+          </div>
+          <div class="form-group">
+            <label for="lf-name">Your Name</label>
+            <input type="text" id="lf-name" required>
+          </div>
+          <div class="form-group">
+            <label for="lf-contact">Contact Number</label>
+            <input type="tel" id="lf-contact" required>
+          </div>
+          <button type="submit" class="submit-button">
+            <i class="fas fa-paper-plane"></i> Submit Report
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Booking Modal -->
+  <div id="serviceBookingModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="form-container">
+        <h3><i class="fas fa-tools"></i> Book a Service</h3>
+        <form id="serviceBookingForm">
+          <div class="form-group">
+            <label for="service-type">Service Type</label>
+            <select id="service-type" required>
+              <option value="">Select service type</option>
+              <option value="kabanza">Kabanza Transport</option>
+              <option value="mechanic">Mechanic</option>
+              <option value="welding">Welding</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="carpentry">Carpentry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="service-date">Preferred Date</label>
+            <input type="date" id="service-date" required>
+          </div>
+          <div class="form-group">
+            <label for="service-time">Preferred Time</label>
+            <input type="time" id="service-time" required>
+          </div>
+          <div class="form-group">
+            <label for="service-name">Your Name</label>
+            <input type="text" id="service-name" required>
+          </div>
+          <div class="form-group">
+            <label for="service-contact">Contact Number</label>
+            <input type="tel" id="service-contact" required>
+          </div>
+          <div class="form-group">
+            <label for="service-location">Location</label>
+            <input type="text" id="service-location" required>
+          </div>
+          <div class="form-group">
+            <label for="service-description">Service Description</label>
+            <textarea id="service-description" required></textarea>
+          </div>
+          <button type="submit" class="submit-button">
+            <i class="fas fa-calendar-check"></i> Book Service
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- House Viewing Modal -->
+  <div id="houseViewingModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div class="form-container">
+        <h3><i class="fas fa-home"></i> Schedule House Viewing</h3>
+        <form id="houseViewingForm">
+          <div class="form-group">
+            <label for="house-type">Property Type</label>
+            <select id="house-type" required>
+              <option value="">Select property type</option>
+              <option value="single">Single Room</option>
+              <option value="double">Double Room</option>
+              <option value="self-contained">Self Contained</option>
+              <option value="apartment">Apartment</option>
+              <option value="house">Full House</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="house-area">Preferred Area</label>
+            <input type="text" id="house-area" required>
+          </div>
+          <div class="form-group">
+            <label for="house-budget">Budget Range (MK)</label>
+            <select id="house-budget" required>
+              <option value="">Select budget range</option>
+              <option value="0-15000">Up to 15,000</option>
+              <option value="15000-30000">15,000 - 30,000</option>
+              <option value="30000-50000">30,000 - 50,000</option>
+              <option value="50000+">Above 50,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="house-date">Preferred Viewing Date</label>
+            <input type="date" id="house-date" required>
+          </div>
+          <div class="form-group">
+            <label for="house-time">Preferred Viewing Time</label>
+            <input type="time" id="house-time" required>
+          </div>
+          <div class="form-group">
+            <label for="viewer-name">Your Name</label>
+            <input type="text" id="viewer-name" required>
+          </div>
+          <div class="form-group">
+            <label for="viewer-contact">Contact Number</label>
+            <input type="tel" id="viewer-contact" required>
+          </div>
+          <div class="form-group">
+            <label for="viewing-notes">Additional Notes</label>
+            <textarea id="viewing-notes"></textarea>
+          </div>
+          <button type="submit" class="submit-button">
+            <i class="fas fa-calendar-check"></i> Schedule Viewing
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Modal -->
+  <div id="mapModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeMap()">&times;</button>
+      <div class="map-container">
+        <h3><i class="fas fa-map-marker-alt"></i> <span id="mapTitle">Ndirande Map</span></h3>
+        <div id="map"></div>
+        <button class="btn close-map-btn" onclick="closeMap()">
+          <i class="fas fa-times"></i> Close Map
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="assets/js/app.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

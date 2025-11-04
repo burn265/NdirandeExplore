@@ -1,0 +1,71 @@
+/* Healthcare Section Styles */
+.healthcare-category {
+    margin-bottom: 30px;
+}
+
+.healthcare-category h3 {
+    color: #333;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.healthcare-category h3 i {
+    margin-right: 10px;
+    color: #007bff;
+}
+
+.hospital-card, .pharmacy-card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.hospital-card:hover, .pharmacy-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.hospital-card h4, .pharmacy-card h4 {
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.hospital-card p, .pharmacy-card p {
+    margin: 8px 0;
+    color: #666;
+}
+
+.hospital-card i, .pharmacy-card i {
+    width: 20px;
+    color: #007bff;
+    margin-right: 8px;
+}
+
+.services-list {
+    margin-top: 15px;
+}
+
+.services-list h5 {
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.services-list ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.services-list ul li {
+    margin: 5px 0;
+    color: #666;
+}
+
+.services-list ul li:before {
+    content: "•";
+    color: #007bff;
+    margin-right: 8px;
+}
